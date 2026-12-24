@@ -5,7 +5,7 @@ Created on Thu Dec 24 13:53:16 2026
 @author: elkev
 """
 
-from domain.media import Media
+from domain_layer.media import Media
 from data_layer import media_repository
 
 def check_type(type_media):
