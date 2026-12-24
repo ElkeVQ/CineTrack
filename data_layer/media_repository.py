@@ -78,7 +78,38 @@ def update_media(titel, type_media, kolom, waarde):
         print("Movie or series not found.")
     elif len(results) > 1:
         print("Multiple movies or series have this title.")
+        print("Please select a more specific record.")
     
     verbinding.commit()
     verbinding.close()
+    
+def delete_media(titel, type_media):
+    verbinding = maak_verbinding()
+    cursor = verbinding.cursor()
+    
+    cursor.execute("""
+    SELECT id FROM media
+    WHERE titel = ? AND type = ?
+    """, (titel, type_media))
+    
+    results = cursor.fetchall()
+    
+    if len(results) == 0:
+        print("Movie or series not found.")
+    elif len(results) > 1:
+        print("Multiple movies or series have this title.")
+        print("Please select a more specific record.")
+    else:
+        media_id = results[0][0]
+        
+        cursor.execute("""
+        DELETE FROM media
+        WHERE id = ?
+        """, (media_id,))
+
+        verbinding.commit()
+        print("Media deleted successfully!")
+        
+    verbinding.close()
+        
     
