@@ -40,3 +40,17 @@ def get_all_media(type_media):
     verbinding.close()
 
     return results
+
+def search_media(type_media, titel):
+    verbinding = maak_verbinding()
+    cursor = verbinding.cursor()
+    
+    cursor.execute("""
+        SELECT * FROM media
+        WHERE type = ? AND titel LIKE ?
+    """, (type_media, "%" + titel + "%"))
+    
+    results = cursor.fetchall()
+    
+    verbinding.close()
+    return results
