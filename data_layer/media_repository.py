@@ -25,3 +25,18 @@ def add_media(media):
     
     verbinding.commit()
     verbinding.close()
+    
+def get_all_media(type_media):
+    verbinding = maak_verbinding()
+    cursor = verbinding.cursor()
+
+    cursor.execute("""
+        SELECT * FROM media
+        WHERE type = ?
+    """, (type_media,))
+
+    results = cursor.fetchall()
+
+    verbinding.close()
+
+    return results
