@@ -85,6 +85,46 @@ def get_episodes(title):
     results = cursor.fetchall()
     connection.close()
     return results
+
+def update_episode_status(title, season, episode, watched):
+    connection = make_connection()
+    cursor = connection.cursor()
+
+    cursor.execute("""
+        SELECT id FROM media
+        WHERE titel = ? AND type = 'Serie'
+    """, (title,))
+
+    results = cursor.fetchall()
+
+    if len(results) == 0:
+        print("Series not found.")
+        connection.close()
+        return
+
+    elif len(results) > 1:
+        print("Multiple series have this title.")
+        connection.close()
+        return
+
+    media_id = results[0][0]
+
+    cursor.execute("""
+        UPDATE afleveringen
+        SET bekeken = ?
+        WHERE media_id = ? AND seizoen = ? AND aflevering = ?
+    """, (int(watched), media_id, season, episode))
+
+    connection.commit()
+    connection.close()
+
+    if cursor.rowcount == 0:
+        print("Episode not found.")
+    else:
+        connection.commit()
+        print("Episode status updated successfully!")
+
+    connection.close()
     
     
     

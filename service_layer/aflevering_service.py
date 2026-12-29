@@ -24,3 +24,15 @@ def add_season(title, season, episode_count):
     
 def get_episodes(title):
     return aflevering_repository.get_episodes(title)
+
+def update_episode_status(title, season, episode, watched):
+    season = int(season)
+    episode = int(episode)
+
+    if season < 1:
+        raise ValueError("Season number must be greater than 0.")
+
+    if episode < 1:
+        raise ValueError("Episode number must be greater than 0.")
+
+    aflevering_repository.update_episode_status(title, season, episode, watched)
