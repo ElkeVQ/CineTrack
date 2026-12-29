@@ -63,14 +63,13 @@ def update_media(titel, type_media, kolom, waarde):
     
     if kolom not in toegestaande_kolommen:
         verbinding.close()
-        print("Ongeldige kolom!")
+        print("Invalid column!")
         return
     
-    cursor.execute(f"""
-        UPDATE media
-        SET {kolom} = ?
-        WHERE id = ? AND type = ?
-    """, (waarde, titel, type_media))
+    cursor.execute("""
+        SELECT id FROM media
+        WHERE titel = ? AND type = ?
+    """, (titel, type_media))
     
     results = cursor.fetchall()
     
@@ -79,8 +78,18 @@ def update_media(titel, type_media, kolom, waarde):
     elif len(results) > 1:
         print("Multiple movies or series have this title.")
         print("Please select a more specific record.")
-    
-    verbinding.commit()
+    else:
+        media_id = results[0][0]
+
+        cursor.execute(f"""
+            UPDATE media
+            SET {kolom} = ?
+            WHERE id = ?
+        """, (waarde, media_id))
+
+        verbinding.commit()
+        print("Media updated successfully!")
+        
     verbinding.close()
     
 def delete_media(titel, type_media):
