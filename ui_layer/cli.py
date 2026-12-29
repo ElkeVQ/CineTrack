@@ -5,6 +5,7 @@ Created on Thu Dec 24 14:02:03 2026
 @author: elkev
 """
 from service_layer import media_service
+from service_layer import aflevering_service
 
 def show_menu():
     print("\n===== CINETRACK =====")
@@ -23,7 +24,7 @@ def start_menu():
         if choice == "1":
             manage_media()
         elif choice == "2":
-            print("Episode tracker")
+            episode_tracker()
         elif choice == "3":
             print("Statistics")
         elif choice == "4":
@@ -145,6 +146,114 @@ def manage_media():
 
         except ValueError as fout:
             print("Error:", fout)
+            
+def episode_tracker():
+    series = aflevering_service.get_series()
+
+    if not series:
+        print("No series found.")
+        return
+
+    print("\n===== SELECT SERIES =====")
+
+    for number, serie in enumerate(series, start=1):
+        print(f"{number}. {serie[1]}")
+
+    while True:
+        choice = input("Select a series (0 to cancel): ")
+
+        if choice == "0":
+            return
+
+        if not choice.isdigit():
+            print("Invalid choice.")
+            continue
+
+        choice = int(choice)
+
+        if 1 <= choice <= len(series):
+            selected_series = series[choice - 1]
+            title = selected_series[1]
+            break
+
+        print("Invalid choice.")
+
+    while True:
+        print(f"\n===== {title.upper()} =====")
+        print("1. Add season")
+        print("2. View episodes")
+        print("3. Mark episode as watched")
+        print("4. Mark episode as unwatched")
+        print("5. View progress")
+        print("0. Back")
+
+        choice = input("Enter your choice: ")
+
+        try:
+            if choice == "1":
+                season = input("Season number: ")
+                episode_count = input("Number of episodes: ")
+
+                aflevering_service.add_season(
+                    title, season, episode_count
+                )
+
+            elif choice == "2":
+                episodes = aflevering_service.get_episodes(title)
+
+                if not episodes:
+                    print("No episodes found.")
+
+                else:
+                    current_season = None
+
+                    for episode in episodes:
+                        season, number, watched = episode
+
+                        if season != current_season:
+                            print(f"\nSeason {season}")
+                            current_season = season
+
+                        status = "Watched" if watched == 1 else "Not watched"
+
+                        print(f"Episode {number}: {status}")
+
+            elif choice == "3" or choice == "4":
+                season = input("Season number: ")
+                episode = input("Episode number: ")
+
+                watched = choice == "3"
+
+                aflevering_service.update_episode_status(
+                    title, season, episode, watched
+                )
+
+            elif choice == "5":
+                watched, total, progress, next_episode = (
+                    aflevering_service.get_progress(title)
+                )
+
+                print(f"\nWatched: {watched}/{total}")
+                print(f"Progress: {progress:.1f}%")
+
+                if next_episode is not None:
+                    print(
+                        f"Next episode: "
+                        f"S{next_episode[0]:02d}E{next_episode[1]:02d}"
+                    )
+                elif total > 0:
+                    print("All registered episodes watched!")
+                else:
+                    print("No episodes registered.")
+
+            elif choice == "0":
+                break
+
+            else:
+                print("Invalid choice.")
+
+        except ValueError as error:
+            print("Error:", error)
             
         
         
