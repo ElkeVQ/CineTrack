@@ -22,3 +22,5 @@ def add_season(title, season, episode_count):
         
     aflevering_repository.add_season(title, season, episode_count)
     
+def get_episodes(title):
+    return aflevering_repository.get_episodes(title)

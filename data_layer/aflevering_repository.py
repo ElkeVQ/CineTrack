@@ -68,5 +68,39 @@ def add_season(title, season, episode_count):
     print("Season added successfully!")
     print(f"{episode_count} episodes created.")
     
+def get_episodes(title):
+    connection = make_connection()
+    cursor = connection.cursor()
+    
+    cursor.execute("""
+        SELECT afleveringen.seizoen,
+               afleveringen.aflevering,
+               afleveringen.bekeken
+        FROM afleveringen
+        JOIN media ON afleveringen.media_id = media.id
+        WHERE media.titel = ? AND media.type = 'Serie'
+        ORDER BY afleveringen.seizoen, afleveringen.aflevering
+    """, (title,))
+    
+    results = cursor.fetchall()
+    connection.close()
+    return results
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     
     
