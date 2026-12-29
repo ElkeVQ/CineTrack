@@ -7,14 +7,15 @@ Created on Tue Dec 29 17:02:06 2026
 
 from data_layer.database import make_connection
 
-def get_series(title):
+def get_series():
     connection = make_connection()
     cursor = connection.cursor()
     
     cursor.execute("""
         SELECT id, titel FROM media
-        WHERE type = 'Serie' AND titel = ?
-    """, (title,))
+        WHERE type = 'Serie'
+        ORDER BY titel
+    """)
     
     results = cursor.fetchall()
     connection.close()
@@ -116,7 +117,6 @@ def update_episode_status(title, season, episode, watched):
     """, (int(watched), media_id, season, episode))
 
     connection.commit()
-    connection.close()
 
     if cursor.rowcount == 0:
         print("Episode not found.")
