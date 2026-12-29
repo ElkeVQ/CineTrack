@@ -19,3 +19,54 @@ def get_series(title):
     results = cursor.fetchall()
     connection.close()
     return results
+
+def add_season(title, season, episode_count):
+    connection = make_connection()
+    cursor = connection.cursor()
+    
+    cursor.execute("""
+        SELECT id FROM media
+        WHERE titel = ? and type = 'Serie'
+    """, (title,))
+    
+    results = cursor.fetchall()
+    
+    if len(results) == 0:
+        print("Series not found.")
+        connection.close()
+        return
+
+    elif len(results) > 1:
+        print("Multiple series have this title.")
+        connection.close()
+        return
+    
+    media_id = results[0][0]
+    
+    cursor.execute("""
+        SELECT COUNT(*) FROM afleveringen
+        WHERE media_id = ? AND seizoen = ?
+    """, (media_id, season))
+    
+    amount = cursor.fetchone()[0]
+    
+    if amount > 0:
+        print("This season already exists.")
+        connection.close()
+        return
+
+    for number in range(1, episode_count + 1):
+        cursor.execute("""
+            INSERT INTO afleveringen
+            (media_id, seizoen, aflevering, bekeken)
+            VALUES (?, ?, ?, 0)
+        """, (media_id, season, number))
+        
+    connection.commit()
+    connection.close()
+
+    print("Season added successfully!")
+    print(f"{episode_count} episodes created.")
+    
+    
+    
