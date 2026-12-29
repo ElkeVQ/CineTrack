@@ -5,7 +5,7 @@ import sqlite3
 import json
 from pathlib import Path
 
-def maak_verbinding():
+def make_connection():
     projectmap = Path(__file__).resolve().parent.parent
     config_bestand = projectmap / "config.json"
 
@@ -21,7 +21,7 @@ def maak_verbinding():
     return verbinding
 
 def maak_tabellen():
-    verbinding = maak_verbinding()
+    verbinding = make_connection()
     cursor = verbinding.cursor()
     
     #tabel media
