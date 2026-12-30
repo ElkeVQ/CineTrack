@@ -136,7 +136,4 @@ def get_movie_statistics():
     
     results = cursor.fetchone()
     connection.close()
-    return results
-    
-    
-    
+    return results    

@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 
-from data_layer.database import maak_tabellen
+from data_layer.database import make_database
 from ui_layer.cli import start_menu
 
 def main():
-    maak_tabellen()
+    make_database()
     print("Cinetrack database is ready.")
     start_menu()
     

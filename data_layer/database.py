@@ -15,14 +15,14 @@ def make_connection():
     database_pad = projectmap / instellingen["database_path"]
     database_pad.parent.mkdir(parents=True, exist_ok=True)
 
-    verbinding = sqlite3.connect(database_pad)
-    verbinding.execute("PRAGMA foreign_keys = ON")
+    connection = sqlite3.connect(database_pad)
+    connection.execute("PRAGMA foreign_keys = ON")
 
-    return verbinding
+    return connection
 
-def maak_tabellen():
-    verbinding = make_connection()
-    cursor = verbinding.cursor()
+def make_database():
+    connection = make_connection()
+    cursor = connection.cursor()
     
     #tabel media
     cursor.execute("""
@@ -56,5 +56,5 @@ def maak_tabellen():
     )
 """)
     
-    verbinding.commit()
-    verbinding.close()
+    connection.commit()
+    connection.close()
