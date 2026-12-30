@@ -125,7 +125,7 @@ def manage_media():
 
             elif choice == "7":
                 title = input("Title: ")
-                type_media = input("Type (Movie/Serise): ")
+                type_media = input("Type (Movie/Series): ")
                 rating = input("Rating (1-10): ")
 
                 media_service.update_media(title, type_media, "rating", rating)
@@ -256,7 +256,7 @@ def show_statistics():
     print("\nSeries")
     print("-"*30)
     print(f"Total series: {total_series}")
-    print(f"Completed_series: {completed_series}")
+    print(f"Completed series: {completed_series}")
     print(f"Watched episodes: {watched_episodes}")
     print(f"Total episodes: {total_episodes}")
     print(f"Average progress: {average_progress}%")

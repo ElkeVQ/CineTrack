@@ -18,7 +18,7 @@ def add_season(title, season, episode_count):
         raise ValueError("Season number must be greater than 0.")
         
     if episode_count < 1:
-        raise ValueError("Number of episodes must be greater tham 0.")
+        raise ValueError("Number of episodes must be greater than 0.")
         
     episode_repository.add_season(title, season, episode_count)
     
