@@ -8,8 +8,8 @@ Created on Thu Dec 24 13:20:58 2026
 from data_layer.database import make_connection
 
 def add_media(media):
-    verbinding = make_connection()
-    cursor = verbinding.cursor()
+    connection = make_connection()
+    cursor = connection.cursor()
     
     cursor.execute("""
         INSERT INTO media (titel, type, genre, releasejaar, status, rating)
@@ -23,12 +23,12 @@ def add_media(media):
         media.rating
     ))
     
-    verbinding.commit()
-    verbinding.close()
+    connection.commit()
+    connection.close()
     
 def get_all_media(type_media):
-    verbinding = make_connection()
-    cursor = verbinding.cursor()
+    connection = make_connection()
+    cursor = connection.cursor()
 
     cursor.execute("""
         SELECT * FROM media
@@ -37,13 +37,13 @@ def get_all_media(type_media):
 
     results = cursor.fetchall()
 
-    verbinding.close()
+    connection.close()
 
     return results
 
 def search_media(type_media, titel):
     verbinding = make_connection()
-    cursor = verbinding.cursor()
+    cursor = connection.cursor()
     
     cursor.execute("""
         SELECT * FROM media
@@ -52,17 +52,17 @@ def search_media(type_media, titel):
     
     results = cursor.fetchall()
     
-    verbinding.close()
+    connection.close()
     return results
 
 def update_media(titel, type_media, kolom, waarde):
-    verbinding = make_connection()
-    cursor = verbinding.cursor()
+    connection = make_connection()
+    cursor = connection.cursor()
     
     toegestaande_kolommen = ["titel", "genre", "releasejaar", "status", "rating"]
     
     if kolom not in toegestaande_kolommen:
-        verbinding.close()
+        connection.close()
         print("Invalid column!")
         return
     
@@ -87,14 +87,14 @@ def update_media(titel, type_media, kolom, waarde):
             WHERE id = ?
         """, (waarde, media_id))
 
-        verbinding.commit()
+        connection.commit()
         print("Media updated successfully!")
         
-    verbinding.close()
+    connection.close()
     
 def delete_media(titel, type_media):
-    verbinding = make_connection()
-    cursor = verbinding.cursor()
+    connection = make_connection()
+    cursor = connection.cursor()
     
     cursor.execute("""
     SELECT id FROM media
@@ -116,9 +116,27 @@ def delete_media(titel, type_media):
         WHERE id = ?
         """, (media_id,))
 
-        verbinding.commit()
+        connection.commit()
         print("Media deleted successfully!")
         
-    verbinding.close()
+    connection.close()
         
+def get_movie_statistics():
+    connection = make_connection()
+    cursor = connection.cursor()
+    
+    cursor.execute("""
+        SELECT
+            COUNT(*),
+            SUM(CASE WHEN status = 'Bekeken' THEN 1 ELSE 0 END),
+            AVG(rating)
+        FROM media
+        WHERE type = 'Film'
+    """)
+    
+    results = cursor.fetchone()
+    connection.close()
+    return results
+    
+    
     

@@ -46,3 +46,11 @@ def update_media(titel, type_media, kolom, waarde):
 def delete_media(titel, type_media):
     check_type(type_media)
     media_repository.delete_media(titel, type_media)
+    
+def get_movie_statistics():
+    total, watched, average_rating = (media_repository.get_movie_statistics())
+
+    if average_rating is None:
+        average_rating = 0
+
+    return total, watched, round(average_rating, 1)
