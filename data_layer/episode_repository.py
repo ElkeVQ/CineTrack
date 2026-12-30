@@ -200,7 +200,7 @@ def get_all_episodes_for_export():
         SELECT
             media.title,
             episodes.season,
-            episodes.episode
+            episodes.episode,
             episodes.watched
         FROM episodes
         JOIN media ON episodes.media_id = media_id

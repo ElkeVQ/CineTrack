@@ -28,7 +28,7 @@ def start_menu():
         elif choice == "3":
             show_statistics()
         elif choice == "4":
-            print("Export to CSV")
+            export_menu()
         elif choice == "0":
             print("Goodbye!")
             break
@@ -254,7 +254,40 @@ def show_statistics():
     print(f"Watched episodes: {watched_episodes}")
     print(f"Total episodes: {total_episodes}")
     print(f"Average progress: {average_progress}%")
-            
+              
+def export_menu():
+    while True:
+        print("\n===== EXPORT TO CSV =====")
+        print("1. Export movies")
+        print("2. Export series")
+        print("3. Export episodes")
+        print("4. Export full collection")
+        print("0. Back")
+        
+        choice = input("Enter your choice: ")
+        
+        if choice == "0":
+            break
+        
+        export_options = {
+            "1": "movies",
+            "2": "series",
+            "3": "episodes",
+            "4": "all"
+        }
+
+        if choice in export_options:
+            try:
+                file_path = media_service.export_to_csv(export_options[choice])
+
+                print("CSV exported successfully!")
+                print("File location:", file_path)
+
+            except (ValueError, OSError) as error:
+                print("Error:", error)
+
+        else:
+            print("Invalid choice!")
         
         
         
