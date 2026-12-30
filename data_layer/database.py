@@ -2,19 +2,21 @@
 
 #importing modules
 import sqlite3
-import json
+import os
 from pathlib import Path
+from dotenv import load_dotenv
 
 def make_connection():
     projectmap = Path(__file__).resolve().parent.parent
-    config_bestand = projectmap / "config.json"
-    if not config_bestand.exists():
-      config_bestand = projectmap / "config.example.json"
+    load_dotenv(projectmap / ".env")
 
-    with open(config_bestand, "r", encoding="utf-8") as bestand:
-        instellingen = json.load(bestand)
+    pad = os.getenv("DATABASE_PATH")
+    if not pad:
+        raise SystemExit(
+            "DATABASE_PATH ontbreekt. Kopieer .env.example naar .env."
+        )
 
-    database_pad = projectmap / instellingen["database_path"]
+    database_pad = projectmap / pad
     database_pad.parent.mkdir(parents=True, exist_ok=True)
 
     connection = sqlite3.connect(database_pad)
