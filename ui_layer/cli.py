@@ -64,10 +64,13 @@ def manage_media():
             elif choice == "2":
                 type_media = input("Type (Movie/Series): ")
 
-                resultaten = media_service.get_all_media(type_media)
-
-                for media in resultaten:
-                    print(media)
+                results = media_service.get_all_media(type_media)
+                
+                if not results:
+                    print("No media found.")
+                else:
+                    for media in results:
+                        print(media)
 
             elif choice == "3":
                 type_media = input("Type (Movie/Series): ")
@@ -75,8 +78,11 @@ def manage_media():
 
                 results = media_service.search_media(type_media, title)
 
-                for media in results:
-                    print(media)
+                if not results:
+                    print("No media found.")
+                else:
+                    for media in results:
+                        print(media)
 
             elif choice == "4":
                 title = input("Title: ")
