@@ -16,3 +16,6 @@ config.json
 # Lokale database
 data/
 *.db
+
+# Generated CSV reports
+exports/

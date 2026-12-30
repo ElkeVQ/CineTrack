@@ -7,6 +7,9 @@ Created on Thu Dec 24 13:53:16 2026
 
 from domain_layer.media import Media
 from data_layer import media_repository
+from data_layer import episode_repository
+import os
+import csv
 
 def check_type(type_media):
     if type_media not in ["Movie", "Series"]:
@@ -54,3 +57,64 @@ def get_movie_statistics():
         average_rating = 0
 
     return total, watched, round(average_rating, 1)
+
+def export_to_csv(export_type):
+    project_folder = os.path.dirname(
+        os.path.dirname(os.path.abspath(__file__))
+    )
+
+    export_folder = os.path.join(project_folder, "exports")
+
+    os.makedirs(export_folder, exist_ok=True)
+
+    if export_type == "movies":
+        data = media_repository.get_all_media("Movie")
+
+        headers = [
+            "ID", "Title", "Type", "Genre",
+            "Release Year", "Status", "Rating"
+        ]
+
+        filename = "movies.csv"
+
+    elif export_type == "series":
+        data = media_repository.get_all_media("Series")
+
+        headers = [
+            "ID", "Title", "Type", "Genre",
+            "Release Year", "Status", "Rating"
+        ]
+
+        filename = "series.csv"
+
+    elif export_type == "episodes":
+        data = episode_repository.get_all_episodes_for_export()
+
+        headers = [
+            "Series", "Season", "Episode", "Watched"
+        ]
+
+        filename = "episodes.csv"
+
+    elif export_type == "all":
+        data = media_repository.get_all_media_for_export()
+
+        headers = [
+            "ID", "Title", "Type", "Genre",
+            "Release Year", "Status", "Rating"
+        ]
+
+        filename = "full_collection.csv"
+
+    else:
+        raise ValueError("Invalid export type.")
+
+    file_path = os.path.join(export_folder, filename)
+
+    with open(file_path, "w", newline="", encoding="utf-8-sig") as file:
+        writer = csv.writer(file, delimiter=";")
+
+        writer.writerow(headers)
+        writer.writerows(data)
+
+    return file_path
