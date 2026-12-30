@@ -8,6 +8,8 @@ from pathlib import Path
 def make_connection():
     projectmap = Path(__file__).resolve().parent.parent
     config_bestand = projectmap / "config.json"
+    if not config_bestand.exists():
+      config_bestand = projectmap / "config.example.json"
 
     with open(config_bestand, "r", encoding="utf-8") as bestand:
         instellingen = json.load(bestand)
