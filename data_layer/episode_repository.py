@@ -173,22 +173,24 @@ def get_series_statistics():
     series_with_episodes = 0
 
     for series in results:
-        total_episodes = series[1]
-        watched = series[2]
+        series_total = series[1]
+        series_watched = series[2]
 
-        if total_episodes > 0:
+        if series_total > 0:
             series_with_episodes += 1
 
-            progress = (watched / total_episodes) * 100
+            progress = (series_watched / series_total) * 100
             total_progress += progress
 
-            if watched == total_episodes:
+            if series_watched == series_total:
                 completed_series += 1
 
     if series_with_episodes > 0:
         average_progress = total_progress / series_with_episodes
     else:
         average_progress = 0
+
+    total_episodes = sum(series[1] for series in results)
 
     return total_series, completed_series, watched_episodes, total_episodes, average_progress
 
