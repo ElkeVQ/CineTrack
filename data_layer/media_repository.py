@@ -136,4 +136,18 @@ def get_movie_statistics():
     
     results = cursor.fetchone()
     connection.close()
-    return results    
+    return results
+
+def get_all_media_for_export():
+    connection = make_connection()
+    cursor = connection.cursor()
+    
+    cursor.execute("""
+        SELECT id, title, type, genre, release_year, status, rating
+        FROM media
+        ORDER BY type, title
+    """)
+    
+    results = cursor.fetchall()
+    connection.close()
+    return results

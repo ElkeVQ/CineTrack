@@ -191,3 +191,24 @@ def get_series_statistics():
         average_progress = 0
 
     return total_series, completed_series, watched_episodes, total_episodes, average_progress
+
+def get_all_episodes_for_export():
+    connection = make_connection()
+    cursor = connection.cursor()
+    
+    cursor.execute("""
+        SELECT
+            media.title,
+            episodes.season,
+            episodes.episode
+            episodes.watched
+        FROM episodes
+        JOIN media ON episodes.media_id = media_id
+        WHERE media.type = 'Series'
+        ORDER BY media.title, episodes.season, episodes.episode
+    """)
+    
+    results = cursor.fetchall()
+    connection.close()
+    
+    return results
