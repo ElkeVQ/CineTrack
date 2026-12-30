@@ -42,7 +42,7 @@ def get_all_media(type_media):
     return results
 
 def search_media(type_media, titel):
-    verbinding = make_connection()
+    connection = make_connection()
     cursor = connection.cursor()
     
     cursor.execute("""

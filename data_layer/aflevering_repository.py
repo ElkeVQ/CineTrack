@@ -126,21 +126,68 @@ def update_episode_status(title, season, episode, watched):
 
     connection.close()
     
+def get_series_statistics():
+    connection = make_connection()
+    cursor = connection.cursor()
     
+    cursor.execute("""
+        SELECT COUNT(*)
+        FROM media
+        WHERE type = 'Serie'
+    """)
     
+    total_series = cursor.fetchone()[0]
     
+    cursor.execute("""
+        SELECT COUNT(*)
+        FROM afleveringen
+        WHERE bekeken = 1
+    """)
     
+    watched_episodes = cursor.fetchone()[0]
     
+    cursor.execute("""
+        SELECT COUNT(*)
+        FROM afleveringen
+    """)
+
+    total_episodes = cursor.fetchone()[0]
     
+    cursor.execute("""
+        SELECT
+            media.id,
+            COUNT(afleveringen.id),
+            SUM(CASE WHEN afleveringen.bekeken = 1 THEN 1 ELSE 0 END)
+        FROM media
+        LEFT JOIN afleveringen ON media.id = afleveringen.media_id
+        WHERE media.type = 'Serie'
+        GROUP BY media.id
+    """)
+
+    results = cursor.fetchall()
+
+    connection.close()
     
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
+    completed_series = 0
+    total_progress = 0 
+    series_with_episodes = 0
+
+    for series in results:
+        total_episodes = series[1]
+        watched = series[2]
+
+        if total_episodes > 0:
+            series_with_episodes += 1
+
+            progress = (watched / total_episodes) * 100
+            total_progress += progress
+
+            if watched == total_episodes:
+                completed_series += 1
+
+    if series_with_episodes > 0:
+        average_progress = total_progress / series_with_episodes
+    else:
+        average_progress = 0
+
+    return total_series, completed_series, watched_episodes, total_episodes, average_progress

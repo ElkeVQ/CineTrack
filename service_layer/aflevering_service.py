@@ -56,11 +56,8 @@ def get_progress(title):
         progress = 0
         
     return watched_episodes, total_episodes, progress, next_episode
+
+def get_series_statistics():
+    total, completed, total_episodes, watched, average = (aflevering_repository.get_series_statistics())
     
-    
-    
-    
-    
-    
-    
-    
+    return total, completed, total_episodes, watched, round(average, 2)   
