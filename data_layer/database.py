@@ -28,33 +28,32 @@ def make_database():
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS media (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            titel TEXT NOT NULL,
+            title TEXT NOT NULL,
             type TEXT NOT NULL
-                CHECK(type IN ('Film', 'Serie')),
+                CHECK(type IN ('Movie', 'Series')),
             genre TEXT,
-            releasejaar INTEGER,
-            status TEXT NOT NULL DEFAULT 'Nog te bekijken'
-                CHECK(status IN ('Nog te bekijken', 'Bezig', 'Bekeken')),
+            release_year INTEGER,
+            status TEXT NOT NULL DEFAULT 'Plan to watch'
+                CHECK(status IN ('Plan to watch', 'Watching', 'Watched')),
             rating INTEGER CHECK(rating BETWEEN 1 AND 10)
-        )
+            )
     """)
-    
-    #tabel afleveringen
+
     cursor.execute("""
-    CREATE TABLE IF NOT EXISTS afleveringen (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        media_id INTEGER NOT NULL,
-        seizoen INTEGER NOT NULL CHECK(seizoen > 0),
-        aflevering INTEGER NOT NULL CHECK(aflevering > 0),
-        bekeken INTEGER NOT NULL DEFAULT 0
-            CHECK(bekeken IN (0, 1)),
+        CREATE TABLE IF NOT EXISTS episodes (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            media_id INTEGER NOT NULL,
+            season INTEGER NOT NULL CHECK(season > 0),
+            episode INTEGER NOT NULL CHECK(episode > 0),
+            watched INTEGER NOT NULL DEFAULT 0
+                CHECK(watched IN (0, 1)),
 
-        FOREIGN KEY (media_id) REFERENCES media(id)
-            ON DELETE CASCADE,
+            FOREIGN KEY (media_id) REFERENCES media(id)
+                ON DELETE CASCADE,
 
-        UNIQUE(media_id, seizoen, aflevering)
-    )
-""")
+            UNIQUE(media_id, season, episode)
+            )
+    """)
     
     connection.commit()
     connection.close()

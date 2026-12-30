@@ -12,9 +12,9 @@ def get_series():
     cursor = connection.cursor()
     
     cursor.execute("""
-        SELECT id, titel FROM media
-        WHERE type = 'Serie'
-        ORDER BY titel
+        SELECT id, title FROM media
+        WHERE type = 'Series'
+        ORDER BY title
     """)
     
     results = cursor.fetchall()
@@ -27,7 +27,7 @@ def add_season(title, season, episode_count):
     
     cursor.execute("""
         SELECT id FROM media
-        WHERE titel = ? and type = 'Serie'
+        WHERE title = ? and type = 'Series'
     """, (title,))
     
     results = cursor.fetchall()
@@ -45,8 +45,8 @@ def add_season(title, season, episode_count):
     media_id = results[0][0]
     
     cursor.execute("""
-        SELECT COUNT(*) FROM afleveringen
-        WHERE media_id = ? AND seizoen = ?
+        SELECT COUNT(*) FROM episodes
+        WHERE media_id = ? AND season = ?
     """, (media_id, season))
     
     amount = cursor.fetchone()[0]
@@ -58,8 +58,8 @@ def add_season(title, season, episode_count):
 
     for number in range(1, episode_count + 1):
         cursor.execute("""
-            INSERT INTO afleveringen
-            (media_id, seizoen, aflevering, bekeken)
+            INSERT INTO episodes
+            (media_id, season, episode, watched)
             VALUES (?, ?, ?, 0)
         """, (media_id, season, number))
         
@@ -74,13 +74,13 @@ def get_episodes(title):
     cursor = connection.cursor()
     
     cursor.execute("""
-        SELECT afleveringen.seizoen,
-               afleveringen.aflevering,
-               afleveringen.bekeken
-        FROM afleveringen
-        JOIN media ON afleveringen.media_id = media.id
-        WHERE media.titel = ? AND media.type = 'Serie'
-        ORDER BY afleveringen.seizoen, afleveringen.aflevering
+        SELECT episodes.season,
+               episodes.episode,
+               episodes.watched
+        FROM episodes
+        JOIN media ON episodes.media_id = media.id
+        WHERE media.title = ? AND media.type = 'Series'
+        ORDER BY episodes.season, episodes.episode
     """, (title,))
     
     results = cursor.fetchall()
@@ -93,7 +93,7 @@ def update_episode_status(title, season, episode, watched):
 
     cursor.execute("""
         SELECT id FROM media
-        WHERE titel = ? AND type = 'Serie'
+        WHERE title = ? AND type = 'Series'
     """, (title,))
 
     results = cursor.fetchall()
@@ -111,9 +111,9 @@ def update_episode_status(title, season, episode, watched):
     media_id = results[0][0]
 
     cursor.execute("""
-        UPDATE afleveringen
-        SET bekeken = ?
-        WHERE media_id = ? AND seizoen = ? AND aflevering = ?
+        UPDATE episodes
+        SET watched = ?
+        WHERE media_id = ? AND season = ? AND episode = ?
     """, (int(watched), media_id, season, episode))
 
     connection.commit()
@@ -133,22 +133,22 @@ def get_series_statistics():
     cursor.execute("""
         SELECT COUNT(*)
         FROM media
-        WHERE type = 'Serie'
+        WHERE type = 'Series'
     """)
     
     total_series = cursor.fetchone()[0]
     
     cursor.execute("""
         SELECT COUNT(*)
-        FROM afleveringen
-        WHERE bekeken = 1
+        FROM episodes
+        WHERE watched = 1
     """)
     
     watched_episodes = cursor.fetchone()[0]
     
     cursor.execute("""
         SELECT COUNT(*)
-        FROM afleveringen
+        FROM episodes
     """)
 
     total_episodes = cursor.fetchone()[0]
@@ -156,11 +156,11 @@ def get_series_statistics():
     cursor.execute("""
         SELECT
             media.id,
-            COUNT(afleveringen.id),
-            SUM(CASE WHEN afleveringen.bekeken = 1 THEN 1 ELSE 0 END)
+            COUNT(episodes.id),
+            SUM(CASE WHEN episodes.watched = 1 THEN 1 ELSE 0 END)
         FROM media
-        LEFT JOIN afleveringen ON media.id = afleveringen.media_id
-        WHERE media.type = 'Serie'
+        LEFT JOIN episodes ON media.id = episodes.media_id
+        WHERE media.type = 'Series'
         GROUP BY media.id
     """)
 

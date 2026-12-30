@@ -1,9 +1,9 @@
 class Media:
-    def __init__(self, titel, type, genre, releasejaar, status="Nog te bekijken", rating=None):
+    def __init__(self, title, type, genre, release_year, status="Plan to watch", rating=None):
 
-        self.titel = titel
+        self.title = title
         self.type = type
         self.genre = genre
-        self.releasejaar = releasejaar
+        self.release_year = release_year
         self.status = status
         self.rating = rating

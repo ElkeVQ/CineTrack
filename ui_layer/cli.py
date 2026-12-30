@@ -5,7 +5,7 @@ Created on Thu Dec 24 14:02:03 2026
 @author: elkev
 """
 from service_layer import media_service
-from service_layer import aflevering_service
+from service_layer import episode_service
 
 def show_menu():
     print("\n===== CINETRACK =====")
@@ -52,19 +52,17 @@ def manage_media():
 
         try:
             if choice == "1":
-                titel = input("Title: ")
-                type_media = input("Type (Film/Serie): ")
+                title = input("Title: ")
+                type_media = input("Type (Movie/Series): ")
                 genre = input("Genre: ")
-                releasejaar = input("Release year: ")
+                release_year = input("Release year: ")
 
-                media_service.add_media(
-                    titel, type_media, genre, releasejaar
-                )
+                media_service.add_media(title, type_media, genre, release_year)
 
                 print("Media added successfully!")
 
             elif choice == "2":
-                type_media = input("Type (Film/Serie): ")
+                type_media = input("Type (Movie/Series): ")
 
                 resultaten = media_service.get_all_media(type_media)
 
@@ -72,71 +70,59 @@ def manage_media():
                     print(media)
 
             elif choice == "3":
-                type_media = input("Type (Film/Serie): ")
-                titel = input("Search title: ")
+                type_media = input("Type (Movie/Series): ")
+                title = input("Search title: ")
 
-                resultaten = media_service.search_media(
-                    type_media, titel
-                )
+                results = media_service.search_media(type_media, title)
 
-                for media in resultaten:
+                for media in results:
                     print(media)
 
             elif choice == "4":
-                titel = input("Title: ")
-                type_media = input("Type (Film/Serie): ")
-                kolom = input(
-                    "Field (titel/genre/releasejaar/status/rating): "
-                )
-                waarde = input("New value: ")
+                title = input("Title: ")
+                type_media = input("Type (Movie/Series): ")
+                field = input("Field (title/genre/release_year/status/rating): ")
+                value = input("New value: ")
 
-                media_service.update_media(
-                    titel, type_media, kolom, waarde
-                )
+                media_service.update_media(title, type_media, field, value)
 
             elif choice == "5":
-                titel = input("Title: ")
-                type_media = input("Type (Film/Serie): ")
+                title = input("Title: ")
+                type_media = input("Type (Movie/Series): ")
 
-                bevestiging = input(
-                    "Are you sure you want to delete this media? (yes/no): "
-                )
+                confirmation = input("Are you sure you want to delete this media? (yes/no): ")
 
-                if bevestiging.lower() == "yes":
-                    media_service.delete_media(titel, type_media)
+                if confirmation.lower() == "yes":
+                    media_service.delete_media(title, type_media)
 
             elif choice == "6":
-                titel = input("Title: ")
-                type_media = input("Type (Film/Serie): ")
+                title = input("Title: ")
+                type_media = input("Type (Movie/Series): ")
 
-                print("1. Nog te bekijken")
-                print("2. Bezig")
-                print("3. Bekeken")
+                print("1. Plan to watch")
+                print("2. Watching")
+                print("3. Watched")
 
-                status_keuze = input("Choose status: ")
+                status_choice = input("Choose status: ")
 
-                if status_keuze == "1":
-                    status = "Nog te bekijken"
-                elif status_keuze == "2":
-                    status = "Bezig"
-                elif status_keuze == "3":
-                    status = "Bekeken"
+                if status_choice == "1":
+                    status = "Plan to watch"
+                elif status_choice == "2":
+                    status = "Watching"
+                elif status_choice == "3":
+                    status = "Watched"
                 else:
                     print("Invalid status!")
                     continue
 
-                media_service.update_media(
-                    titel, type_media, "status", status
-                )
+                media_service.update_media(title, type_media, "status", status)
 
             elif choice == "7":
-                titel = input("Title: ")
-                type_media = input("Type (Film/Serie): ")
+                title = input("Title: ")
+                type_media = input("Type (Movie/Serise): ")
                 rating = input("Rating (1-10): ")
 
-                media_service.update_media(
-                    titel, type_media, "rating", rating
-                )
+                media_service.update_media(title, type_media, "rating", rating)
 
             elif choice == "0":
                 break
@@ -144,11 +130,11 @@ def manage_media():
             else:
                 print("Invalid choice!")
 
-        except ValueError as fout:
-            print("Error:", fout)
+        except ValueError as error:
+            print("Error:", error)
             
 def episode_tracker():
-    series = aflevering_service.get_series()
+    series = episode_service.get_series()
 
     if not series:
         print("No series found.")
@@ -194,12 +180,10 @@ def episode_tracker():
                 season = input("Season number: ")
                 episode_count = input("Number of episodes: ")
 
-                aflevering_service.add_season(
-                    title, season, episode_count
-                )
+                episode_service.add_season(title, season, episode_count)
 
             elif choice == "2":
-                episodes = aflevering_service.get_episodes(title)
+                episodes = episode_service.get_episodes(title)
 
                 if not episodes:
                     print("No episodes found.")
@@ -224,14 +208,10 @@ def episode_tracker():
 
                 watched = choice == "3"
 
-                aflevering_service.update_episode_status(
-                    title, season, episode, watched
-                )
-
+                episode_service.update_episode_status(title, season, episode, watched)
+                
             elif choice == "5":
-                watched, total, progress, next_episode = (
-                    aflevering_service.get_progress(title)
-                )
+                watched, total, progress, next_episode = (episode_service.get_progress(title))
 
                 print(f"\nWatched: {watched}/{total}")
                 print(f"Progress: {progress:.1f}%")
@@ -257,7 +237,7 @@ def episode_tracker():
             
 def show_statistics():
     total_movies, watched_movies, average_rating = (media_service.get_movie_statistics())
-    total_series, completed_series, watched_episodes, total_episodes, average_progress = (aflevering_service.get_series_statistics())
+    total_series, completed_series, watched_episodes, total_episodes, average_progress = (episode_service.get_series_statistics())
         
     print("\n===== CINETRACK STATISTICS =====")
         

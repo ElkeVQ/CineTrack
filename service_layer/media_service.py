@@ -9,8 +9,8 @@ from domain_layer.media import Media
 from data_layer import media_repository
 
 def check_type(type_media):
-    if type_media not in ["Film", "Serie"]:
-       raise ValueError("Type must be Film or Serie.")
+    if type_media not in ["Movie", "Series"]:
+       raise ValueError("Type must be Movie or Series.")
        
 def check_rating(rating):
     if rating is not None:
@@ -18,34 +18,34 @@ def check_rating(rating):
         if rating < 1 or rating > 10:
             raise ValueError("Rating must be between 1 and 10.")
             
-def add_media(titel, type_media, genre, releasejaar):
+def add_media(title, type_media, genre, release_year):
     check_type(type_media)
-    media = Media(titel, type_media, genre, releasejaar)
+    media = Media(title, type_media, genre, release_year)
     media_repository.add_media(media)
     
 def get_all_media(type_media):
     check_type(type_media)
     return media_repository.get_all_media(type_media)
 
-def search_media(type_media, titel):
+def search_media(type_media, title):
     check_type(type_media)
-    return media_repository.search_media(type_media, titel)
+    return media_repository.search_media(type_media, title)
 
-def update_media(titel, type_media, kolom, waarde):
+def update_media(title, type_media, field, value):
     check_type(type_media)
     
-    if kolom == "rating":
-        check_rating(waarde)
+    if field == "rating":
+        check_rating(value)
 
-    if kolom == "status":
-        if waarde not in ["Nog te bekijken", "Bezig", "Bekeken"]:
+    if field == "status":
+        if value not in ["Plan to watch", "Watching", "Watched"]:
             raise ValueError("Invalid status.")
 
-    media_repository.update_media(titel, type_media, kolom, waarde)
+    media_repository.update_media(title, type_media, field, value)
     
-def delete_media(titel, type_media):
+def delete_media(title, type_media):
     check_type(type_media)
-    media_repository.delete_media(titel, type_media)
+    media_repository.delete_media(title, type_media)
     
 def get_movie_statistics():
     total, watched, average_rating = (media_repository.get_movie_statistics())

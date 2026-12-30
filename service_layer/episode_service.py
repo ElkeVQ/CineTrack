@@ -5,10 +5,10 @@ Created on Tue Dec 29 17:22:44 2026
 @author: elkev
 """
 
-from data_layer import aflevering_repository
+from data_layer import episode_repository
 
 def get_series():
-    return aflevering_repository.get_series()
+    return episode_repository.get_series()
 
 def add_season(title, season, episode_count):
     season = int(season)
@@ -20,10 +20,10 @@ def add_season(title, season, episode_count):
     if episode_count < 1:
         raise ValueError("Number of episodes must be greater tham 0.")
         
-    aflevering_repository.add_season(title, season, episode_count)
+    episode_repository.add_season(title, season, episode_count)
     
 def get_episodes(title):
-    return aflevering_repository.get_episodes(title)
+    return episode_repository.get_episodes(title)
 
 def update_episode_status(title, season, episode, watched):
     season = int(season)
@@ -35,7 +35,7 @@ def update_episode_status(title, season, episode, watched):
     if episode < 1:
         raise ValueError("Episode number must be greater than 0.")
 
-    aflevering_repository.update_episode_status(title, season, episode, watched)
+    episode_repository.update_episode_status(title, season, episode, watched)
     
 def get_progress(title):
     episodes = get_episodes(title)
@@ -58,6 +58,6 @@ def get_progress(title):
     return watched_episodes, total_episodes, progress, next_episode
 
 def get_series_statistics():
-    total, completed, total_episodes, watched, average = (aflevering_repository.get_series_statistics())
+    total, completed, total_episodes, watched, average = (episode_repository.get_series_statistics())
     
     return total, completed, total_episodes, watched, round(average, 2)   

@@ -12,13 +12,13 @@ def add_media(media):
     cursor = connection.cursor()
     
     cursor.execute("""
-        INSERT INTO media (titel, type, genre, releasejaar, status, rating)
+        INSERT INTO media (title, type, genre, release_year, status, rating)
         VALUES (?, ?, ?, ?, ?, ?)
     """, (
-        media.titel,
+        media.title,
         media.type,
         media.genre,
-        media.releasejaar,
+        media.release_year,
         media.status,
         media.rating
     ))
@@ -41,35 +41,35 @@ def get_all_media(type_media):
 
     return results
 
-def search_media(type_media, titel):
+def search_media(type_media, title):
     connection = make_connection()
     cursor = connection.cursor()
     
     cursor.execute("""
         SELECT * FROM media
-        WHERE type = ? AND titel LIKE ?
-    """, (type_media, "%" + titel + "%"))
+        WHERE type = ? AND title LIKE ?
+    """, (type_media, "%" + title + "%"))
     
     results = cursor.fetchall()
     
     connection.close()
     return results
 
-def update_media(titel, type_media, kolom, waarde):
+def update_media(title, type_media, field, value):
     connection = make_connection()
     cursor = connection.cursor()
     
-    toegestaande_kolommen = ["titel", "genre", "releasejaar", "status", "rating"]
+    allowed_fields = ["title", "genre", "release_year", "status", "rating"]
     
-    if kolom not in toegestaande_kolommen:
+    if field not in allowed_fields:
         connection.close()
         print("Invalid column!")
         return
     
     cursor.execute("""
         SELECT id FROM media
-        WHERE titel = ? AND type = ?
-    """, (titel, type_media))
+        WHERE title = ? AND type = ?
+    """, (title, type_media))
     
     results = cursor.fetchall()
     
@@ -83,23 +83,23 @@ def update_media(titel, type_media, kolom, waarde):
 
         cursor.execute(f"""
             UPDATE media
-            SET {kolom} = ?
+            SET {field} = ?
             WHERE id = ?
-        """, (waarde, media_id))
+        """, (value, media_id))
 
         connection.commit()
         print("Media updated successfully!")
         
     connection.close()
     
-def delete_media(titel, type_media):
+def delete_media(title, type_media):
     connection = make_connection()
     cursor = connection.cursor()
     
     cursor.execute("""
     SELECT id FROM media
-    WHERE titel = ? AND type = ?
-    """, (titel, type_media))
+    WHERE title = ? AND type = ?
+    """, (title, type_media))
     
     results = cursor.fetchall()
     
@@ -128,10 +128,10 @@ def get_movie_statistics():
     cursor.execute("""
         SELECT
             COUNT(*),
-            SUM(CASE WHEN status = 'Bekeken' THEN 1 ELSE 0 END),
+            SUM(CASE WHEN status = 'Watched' THEN 1 ELSE 0 END),
             AVG(rating)
         FROM media
-        WHERE type = 'Film'
+        WHERE type = 'Movie'
     """)
     
     results = cursor.fetchone()
