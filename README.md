@@ -1,29 +1,81 @@
 # CineTrack
 
-CineTrack is een command-line-applicatie in Python
-waarmee gebruikers films en series kunnen beheren.
+CineTrack is a command-line application written in Python that lets users manage films and series.
 
-## Functionaliteiten
+## Features
 
-- Films en series toevoegen
-- Films en series bekijken
-- Zoeken op titel
-- Status wijzigen
-- Beoordelingen toevoegen
-- Afleveringen opvolgen
-- Statistieken bekijken
-- CSV-rapporten exporteren
+- Add films and series
+- View films and series
+- Search by title
+- Change the watch status
+- Add ratings
+- Track episodes
+- View statistics
+- Export CSV reports
 
-## Technologieën
+## Technologies
 
 - Python
 - SQLite
 - Git
 - GitHub
 
+## Project structure
+
+```
+CineTrack/
+├── data_layer/          # Database connection and repositories
+├── domain_layer/        # Media and episode classes
+├── service_layer/       # Application logic
+├── ui_layer/            # Command-line interface
+├── main.py              # Entry point
+├── config.example.json  # Example configuration
+└── requirements.txt     # Python packages
+```
+
+## Installation
+
+Python 3 must be installed. The commands below are for the Windows Command Prompt.
+
+1. Clone the repository and open the project folder:
+
+   ```
+   git clone https://github.com/ElkeVQ/CineTrack.git
+   cd CineTrack
+   ```
+
+2. Create and activate a virtual environment:
+
+   ```
+   python -m venv .venv
+   .venv\Scripts\activate
+   ```
+
+3. Install the requirements:
+
+   ```
+   python -m pip install -r requirements.txt
+   ```
+
+4. Start the application:
+
+   ```
+   python main.py
+   ```
+
+## Configuration
+
+By default, the application uses the settings in `config.example.json`. To change them, copy this file to `config.json` and edit the copy.
+
 ## Database
 
-De applicatie gebruikt twee tabellen:
+CineTrack uses an SQLite database with two tables:
 
-1. media
-2. afleveringen
+1. `media`
+2. `episodes`
+
+The database is created automatically at `data/cinetrack.db` when it does not exist yet.
+
+### Using the sample database
+
+A sample database is provided separately from this repository. To use it, create a folder named `data` in the project folder and copy `cinetrack.db` into it before starting the application.
