@@ -26,7 +26,7 @@ def start_menu():
         elif choice == "2":
             episode_tracker()
         elif choice == "3":
-            print("Statistics")
+            show_statistics()
         elif choice == "4":
             print("Export to CSV")
         elif choice == "0":
@@ -254,6 +254,26 @@ def episode_tracker():
 
         except ValueError as error:
             print("Error:", error)
+            
+def show_statistics():
+    total_movies, watched_movies, average_rating = (media_service.get_movie_statistics())
+    total_series, completed_series, watched_episodes, total_episodes, average_progress = (aflevering_service.get_series_statistics())
+        
+    print("\n===== CINETRACK STATISTICS =====")
+        
+    print("\nMovies")
+    print("-"*30)
+    print(f"Total movies: {total_movies}")
+    print(f"Watched movies: {watched_movies}")
+    print(f"Average rating: {average_rating}/10")
+        
+    print("\nSeries")
+    print("-"*30)
+    print(f"Total series: {total_series}")
+    print(f"Completed_series: {completed_series}")
+    print(f"Watched episodes: {watched_episodes}")
+    print(f"Total episodes: {total_episodes}")
+    print(f"Average progress: {average_progress}%")
             
         
         
