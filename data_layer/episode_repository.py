@@ -203,7 +203,7 @@ def get_all_episodes_for_export():
             episodes.episode,
             episodes.watched
         FROM episodes
-        JOIN media ON episodes.media_id = media_id
+        JOIN media ON episodes.media_id = media.id
         WHERE media.type = 'Series'
         ORDER BY media.title, episodes.season, episodes.episode
     """)
