@@ -71,7 +71,9 @@ Python 3 must be installed. The commands below are for the Windows Command Promp
 
 ## Configuration
 
-By default, the application uses the settings in `config.example.json`. To change them, copy this file to `config.json` and edit the copy.
+## Configuration
+
+The application reads its settings from a `.env` file, which is not included in the repository. Copy `.env.example` to `.env` and set `DATABASE_PATH` to the location of your database.
 
 ## Database
 
@@ -84,4 +86,4 @@ The database is created automatically at `data/cinetrack.db` when it does not ex
 
 ### Using the sample database
 
-A sample database is provided separately from this repository. To use it, create a folder named `data` in the project folder and copy `cinetrack.db` into it before starting the application.
+A sample database is provided separately with the assignment. Create a folder named `data` in the project folder and copy `cinetrack.db` into it. The `.env` file must contain `DATABASE_PATH=data/cinetrack.db`.
