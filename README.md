@@ -29,7 +29,7 @@ CineTrack/
 ├── service_layer/       # Application logic
 ├── ui_layer/            # Command-line interface
 ├── main.py              # Entry point
-├── config.example.json  # Example configuration
+├── .env.example         # Example settings file
 └── requirements.txt     # Python packages
 ```
 
@@ -47,7 +47,7 @@ Python 3 must be installed. The commands below are for the Windows Command Promp
 2. Create and activate a virtual environment:
 
    ```
-   python -m venv .venv
+   py -m venv .venv
    .venv\Scripts\activate
    ```
 
@@ -57,7 +57,13 @@ Python 3 must be installed. The commands below are for the Windows Command Promp
    python -m pip install -r requirements.txt
    ```
 
-4. Start the application:
+4. Create the settings file:
+
+   ```
+   copy .env.example .env
+   ```
+
+5. Start the application:
 
    ```
    python main.py
